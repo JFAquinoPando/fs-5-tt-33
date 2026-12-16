@@ -1,27 +1,25 @@
 import { useEffect, useState } from 'react'
-import { usePeticion } from './hooks/usePeticion'
+import { hacerPeticion } from './hooks/usePeticion'
 import { Blog } from './pages/Blog'
+
+const API_URL = import.meta.env.VITE_API_URL
+const FUNCION_PETICION = import.meta.env.VITE_FUNCION_PETICION
 
 function App() {
   const [publicacionesUsar, setPublicacionesUsar] = useState([])
-  const { API_URL, FUNCION_PETICION } = import.meta.env
 
   useEffect(function () {
-    usePeticion(`${API_URL}/productos`, FUNCION_PETICION).then(
+    hacerPeticion(`${API_URL}/publicaciones`, FUNCION_PETICION).then(
       function (datos) {
-        console.log("test");
-        
-        console.log(datos);
-        setPublicacionesUsar(datos)
+        setPublicacionesUsar(Array.isArray(datos) ? datos : [])
       }
     )
-
   }, [])
 
   return (
-    <>
+    <main className="min-h-screen bg-slate-50 text-slate-900">
       <Blog publicaciones={publicacionesUsar} />
-    </>
+    </main>
   )
 }
 
