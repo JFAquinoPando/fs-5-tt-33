@@ -23,7 +23,7 @@ export function Menu() {
                     to="/"
                     className="text-lg font-bold text-slate-900 hover:text-indigo-600 transition-colors"
                 >
-                    Home
+                    Home ⭐
                 </Link>
                 <div className="flex items-center gap-3">
                     {usuario ? (
