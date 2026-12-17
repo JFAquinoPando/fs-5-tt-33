@@ -12,7 +12,12 @@ export async function hacerPeticion(
 ) {
     try {
         if (funcion === "axios") {
-            const peticion = await axios.get(url, opcion);
+            const peticion = await axios({
+                url,
+                method: opcion.method || "GET",
+                headers: opcion.headers,
+                data: typeof opcion.body === "string" ? JSON.parse(opcion.body) : opcion.body,
+            });
             return peticion.data;
         } else {
             const peticion = await fetch(url, opcion);
@@ -23,6 +28,6 @@ export async function hacerPeticion(
         }
     } catch (error) {
         console.error("Error al realizar la petición:", error);
-        return [];
+        return null;
     }
 }
